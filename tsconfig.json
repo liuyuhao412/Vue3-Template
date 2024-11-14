@@ -1,0 +1,65 @@
+{
+    "compilerOptions": {
+      // 目标 ECMAScript 版本
+      "target": "esnext", // 使用 esnext 特性编译，适用于现代浏览器或 Node.js 版本。可以选择 es6、es5 或 esnext。
+      
+      // 输出的模块格式
+      "module": "esnext", // 使用 esnext 模块，允许使用 ES6 模块系统。根据需要，你也可以使用 "commonjs" 适配 Node.js 环境。
+      
+      // 模块解析策略
+      "moduleResolution": "node", // 解析模块时遵循 Node.js 的规则。推荐使用 "node" 来确保兼容 Node 的模块解析规则。
+      
+      // 启用严格模式，提升类型检查的严格性
+      "strict": true, // 开启严格模式，包含所有严格类型检查选项，确保代码更健壮。
+      
+      // JSX 编译选项
+      "jsx": "preserve", // 允许保留 JSX 语法而不转换为 React.createElement 调用。适用于 Vue 或其他 JSX 使用场景。
+      
+      // 允许导入 JSON 文件
+      "resolveJsonModule": true, // 启用从 JSON 文件导入模块的功能，可以直接使用 `import data from './data.json'`。
+      
+      // 启用 ES 模块互操作性
+      "esModuleInterop": true, // 启用 ES 模块与 CommonJS 模块互操作，使得导入 CommonJS 模块时能正确工作。
+      
+      // 启用独立模块编译
+      "isolatedModules": true, // 强制每个文件独立编译，防止跨文件的编译错误。对像 React 或 Vue 的开发特别有用。
+      
+      // 设置基础目录，用于解析相对路径
+      "baseUrl": "./", // 设置基础路径，通常设置为项目的根目录。
+      
+      // 配置路径别名
+      "paths": {
+        "@/*": [
+          "src/*" // `@` 用来代表 `src` 目录，方便在项目中进行模块导入。
+        ],
+        "assets/*": [
+          "src/assets/*" // `assets` 用来代表 `src/assets` 目录，便于引用静态资源。
+        ]
+      },
+      
+      // 指定全局类型定义文件
+      "types": [
+        "vite/client", // 包含 Vite 客户端类型支持。
+        "vue", // 包含 Vue 类型支持。
+        "node" // 包含 Node.js 类型支持。
+      ],
+      
+      // 输出目录
+      "outDir": "./dist", // 编译后的文件输出目录。
+      
+      // 项目根目录
+      "rootDir": "./src" // 项目源码根目录，所有源码文件都应该放在这个目录下。
+    },
+  
+    "include": [
+      "src/**/*.ts", // 包括所有 TypeScript 文件（.ts）
+      "src/**/*.vue", // 包括所有 Vue 文件（.vue）
+      "types/**/*.d.ts" // 包括类型声明文件（.d.ts）
+    ],
+  
+    "exclude": [
+      "node_modules", // 排除 node_modules 目录，防止其被编译
+      "dist" // 排除 dist 目录，防止编译输出文件
+    ]
+  }
+  
